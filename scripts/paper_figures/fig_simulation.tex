@@ -21,7 +21,7 @@
 \node[b] (res) at (6.5,-1.75) {resistance:\\calm water,\\wind, waves};
 \node[b] (prop) at (9.15,-1.75) {propeller and\\engine: required\\engine speed};
 \node[b=plain] (chk) at (11.75,-1.75) {required $=$\\commanded?};
-\node[b] (sfc) at (14.75,-1.75) {engine envelope, SFC\\map: fuel per n.\,mile};
+\node[b] (sfc) at (14.75,-1.75) {engine envelope, SFC\\map: fuel per\\nautical mile};
 \draw[ar] (res) -- node[al,above] {$V_S$} (prop);
 \draw[ar] (prop) -- (chk);
 \draw[ar] (chk) -- node[al,above] {yes} (sfc);
@@ -45,7 +45,7 @@
 \node[b] (sk) at (12.75,-4.3) {seakeeping indices\\(six outputs)};
 \draw[ar] (8.95,-4.3) -- (mom); \draw[ar] (mom) -- (sk);
 % outputs
-\node[b=data,minimum height=.9cm,minimum width=2.2cm] (out) at (14.75,-3.32) {10 outputs\\or $-1$};
+\node[b=data,minimum height=.8cm,minimum width=2.2cm] (out) at (14.75,-3.32) {10 outputs\\or $-1$};
 \draw[ar] (sfc) -- node[sm,right=2pt,align=left] {fuel $-1$ outside\\the SFC map} (out);
 \draw[ar] (sk.east) -| ([xshift=-.55cm]out.south);
 \draw[ar,dashed] (chk.south) |- node[al,right=2pt,pos=.28] {no speed found:\\all outputs $-1$} (out.west);

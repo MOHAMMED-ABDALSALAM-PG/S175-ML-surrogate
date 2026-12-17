@@ -78,7 +78,9 @@ scripts/
 runs/               trained checkpoints (~700 KB each) + full provenance:
                     config, seed, split sha256, environment, history, metrics
 splits/             split manifests with sha256 (index arrays regenerable)
-results/evaluation/ all metric tables (CSV/JSON)
+results/evaluation/ all metric tables (CSV/JSON); the timings reported in the
+                    manuscript are in same_inputs_timing.json (timing_table.csv
+                    is an earlier, separate measurement used by scripts 09 and 11)
 results/figure_data/ summaries behind the manuscript figures (dataset feasibility,
                     output distributions, Spearman correlations, residual
                     quantiles, error by wave height, 2-D prediction histograms)
