@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or the trained surrogate models, please cite the accompanying paper (in preparation)."
-title: "Data-driven surrogate modelling of S175 ship performance using MLP-based feasibility classification and multi-output regression"
+title: "Data-driven surrogate modelling of S175 ship performance through feasibility classification and masked multi-output regression"
 type: software
 repository-code: "https://github.com/MOHAMMED-ABDALSALAM-PG/S175-ML-surrogate"
 authors:
