@@ -67,8 +67,9 @@ scripts/
                       results/evaluation/screening_comparison/)
   verify_tables.py / verify_manuscript.py  check a manuscript .tex against results
   paper_figures/    manuscript figures: TikZ diagrams (Figs 1, 3, 4) and data
-                    figures (Figs 2, 5-11); build.sh regenerates all of them
-                    from results/figure_data and results/evaluation; the
+                    figures (Figs 2, 5-10), plus the per-regime R^2 table
+                    (results/tables/table_r2_regimes.tex); build.sh regenerates
+                    all of them from results/figure_data and results/evaluation; the
                     extract_*.py scripts recompute results/figure_data from
                     the raw table and the seed-0 checkpoints
   run_alpha_grid.sh   joint loss-weight grid: screening split → 30 pairs ×
