@@ -87,35 +87,48 @@ def fig_error_hs():
     save(fig, "fig_error_hs")
 
 def fig_regimes():
+    """Annotated heat map: test R^2 per output (rows, grouped) and evaluation regime (columns), seed 0;
+    cell shade = 1 - R^2 on a log scale, column minimum in bold."""
+    from matplotlib.colors import LinearSegmentedColormap, LogNorm
     runs = json.load(open(EVAL / "all_runs_clean.json"))
-    order = [("S1_random", "Random split"), ("S2_level_Hs", "Unseen $H_s$ levels"), ("S2_level_Chi", "Unseen $\\chi$ levels"),
-             ("S2_level_draft", "Unseen draft level"), ("S2_level_Vwind", "Unseen $V_{\\mathrm{wind}}$ levels"),
-             ("S3_block", "Block holdout"), ("S4_corner", "Corner extrapolation")]
-    R = {}
-    for r in runs:
-        if r["seed"] == 0: R[r["split"]] = {o: r["regressor"]["per_output"][o]["R2"] for o in OUT}
-    style = {"speed": (NAVY, "o"), "power": (NAVY, "s"), "torque": (NAVY, "^"), "fuel": (NAVY, "D"),
-             "lat_acc": (TEAL, "o"), "MSI": (TEAL, "s"), "roll": (TEAL, "^"),
-             "slam": (PINK, "o"), "green_water": (PINK, "s"), "prop_emerg": (PINK, "^")}
-    fig, ax = plt.subplots(figsize=(170 * MM, 86 * MM))
-    n = len(order); off = np.linspace(-.4, .4, len(OUT))
-    for i, (sp, name) in enumerate(order):
-        yi = n - 1 - i
-        if i % 2 == 0: ax.axhspan(yi - .5, yi + .5, color="0.95", lw=0, zorder=0)
-        for d, o in zip(off, OUT):
-            c, m = style[o]; e = 1 - R[sp][o]
-            ax.plot(e, yi + d, marker=m, ls="", ms=3.6, mfc=c, mec="black", mew=.45, zorder=3)
-        worst = min(OUT, key=lambda o: R[sp][o]); e = 1 - R[sp][worst]
-        ax.text(e * 1.35, yi + off[OUT.index(worst)], f"{LABEL[worst]}, $R^2$ = {R[sp][worst]:.4f}", fontsize=7.8, va="center")
-    ax.set_xscale("log"); ax.set_xlim(3e-5, 1.0); ax.set_ylim(-.6, n - .4)
-    ax.set_yticks(np.arange(n)[::-1], [o[1] for o in order]); ax.tick_params(axis="y", length=0)
-    ax.set_xlabel("$1-R^2$ (log scale; smaller is better)")
-    top = ax.secondary_xaxis("top", functions=(lambda e: e, lambda e: e))
-    top.set_xticks([1e-4, 1e-3, 1e-2, 1e-1], ["0.9999", "0.999", "0.99", "0.9"]); top.set_xlabel("$R^2$", labelpad=2)
-    top.tick_params(labelsize=7.5)
-    h = [Line2D([], [], marker=style[o][1], ls="", mfc=style[o][0], mec="black", mew=.45, ms=4.2, label=LABEL[o]) for o in OUT]
-    ax.legend(handles=h, ncol=5, loc="upper center", bbox_to_anchor=(.45, -.2), fontsize=8, handletextpad=.3, columnspacing=1.1)
-    fig.subplots_adjust(left=.17, right=.985, bottom=.25, top=.89)
+    R = {r["split"]: {o: r["regressor"]["per_output"][o]["R2"] for o in OUT} for r in runs if r["seed"] == 0}
+    cols = [[("S1_random", "Random\nsplit")],
+            [("S2_level_Hs", "Unseen\n$H_s$ levels"), ("S2_level_Chi", "Unseen\n$\\chi$ levels"), ("S2_level_Vwind", "Unseen\n$V_{\\mathrm{wind}}$ levels")],
+            [("S2_level_draft", "Unseen\ndraft level"), ("S3_block", "Block\nholdout"), ("S4_corner", "Corner\nextrapolation")]]
+    groups = [("Propulsion", ["speed", "power", "torque", "fuel"]), ("Motions", ["lat_acc", "MSI", "roll"]),
+              ("Event probabilities", ["slam", "green_water", "prop_emerg"])]
+    name = dict(LABEL, lat_acc="Lateral acceleration RMS", MSI="Motion sickness incidence", slam="Slamming probability",
+                green_water="Green water probability", prop_emerg="Propeller emergence prob.")
+    W, H = 174, 108; FS = 9
+    cm = LinearSegmentedColormap.from_list("r2", ["white", SAND, PINK, "#9b4a5a"]); nrm = LogNorm(1e-4, 1e-1, clip=True)
+    fig = plt.figure(figsize=(W * MM, H * MM)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(H, 0); ax.axis("off")
+    x0, cw, gap, rh, gh, y0 = 46, 17.4, 2.0, 6.0, 5.6, 13
+    xs = []; x = x0
+    for g in cols:
+        for c in g: xs.append((x, c)); x += cw
+        x += gap
+    xend = x - gap
+    for xc, (sp, lab) in xs: ax.text(xc + cw / 2, y0 - 1.2, lab, ha="center", va="bottom", fontsize=FS, linespacing=1.05)
+    colmin = {sp: min(R[sp][o] for o in OUT) for _, (sp, _) in xs}
+    y = y0
+    for gname, outs in groups:
+        ax.text(2, y + gh * .55, gname, fontsize=FS, fontweight="bold", va="center")
+        ax.plot([2, xend], [y + gh, y + gh], color="0.55", lw=.5); y += gh
+        for o in outs:
+            ax.text(x0 - 2, y + rh / 2, name[o], ha="right", va="center", fontsize=FS)
+            for xc, (sp, _) in xs:
+                r2 = R[sp][o]; e = 1 - r2
+                ax.add_patch(plt.Rectangle((xc, y), cw, rh, fc=cm(nrm(e)), ec="white", lw=1.0))
+                ax.text(xc + cw / 2, y + rh / 2, f"{r2:.4f}", ha="center", va="center", fontsize=FS,
+                        fontweight="bold" if r2 == colmin[sp] else "normal", color="white" if e > .03 else "black")
+            y += rh
+        y += 1.2
+    cax = fig.add_axes([108 / W, 1 - (y + 4.6) / H, 62 / W, 2.4 / H])
+    cb = fig.colorbar(plt.cm.ScalarMappable(cmap=cm, norm=nrm), cax=cax, orientation="horizontal")
+    cb.set_ticks([1e-4, 1e-3, 1e-2, 1e-1], labels=["$10^{-4}$", "$10^{-3}$", "$10^{-2}$", "$10^{-1}$"]); cb.minorticks_off()
+    cb.ax.tick_params(labelsize=FS - .5, length=2); cb.outline.set_linewidth(.5)
+    fig.text(105 / W, 1 - (y + 3.4) / H, "shade: $1-R^2$ (log scale)", ha="right", va="center", fontsize=FS)
+    fig.text(2 / W, 1 - (y + 3.4) / H, "bold: lowest $R^2$ in each regime", ha="left", va="center", fontsize=FS)
     save(fig, "fig_regimes")
 
 if __name__ == "__main__":

@@ -57,13 +57,12 @@ def main():
     # ---------- (b) stacked area over Hs, direct labels ----------
     lv = [r for r in rows("feasibility_by_level.csv") if r["input"] == "Hs"]
     hs = np.array([float(r["level"]) for r in lv]); v, f, c = (np.array([float(r[k]) for r in lv]) * 100 for k in ("valid", "fuel_only", "all_neg"))
-    ax = ax_mm(fig, 116, 85, 54, 44)
+    ax = ax_mm(fig, 116, 85, 38, 44)
     ax.stackplot(hs, v, f, c, colors=[M.SAGE, M.TEAL, M.PINK], edgecolor="black", linewidth=.35)
     ax.set_xlim(0, 10); ax.set_ylim(0, 100); ax.set_xticks(range(0, 11, 2)); ax.set_yticks(range(0, 101, 20))
     ax.set_xlabel("Significant wave height $H_s$ (m)", labelpad=1); ax.set_ylabel("Cases (%)")
-    ax.text(3.0, 35, "fully valid", ha="center", va="center", fontsize=FS)
-    ax.text(8.6, 49.1 + 15, "fuel-only\ninfeasible", ha="center", va="center", fontsize=FN, linespacing=1.0)
-    ax.text(5.0, 92, "completely infeasible", ha="center", va="center", fontsize=FS)
+    for yc, s in ((v[-1] / 2, "fully valid"), (v[-1] + f[-1] / 2, "fuel-only\ninfeasible"), (v[-1] + f[-1] + c[-1] / 2, "completely\ninfeasible")):
+        ax.text(10.35, yc, s, ha="left", va="center", fontsize=FS, linespacing=1.0, clip_on=False)
     for s in ("top", "right"): ax.spines[s].set_visible(False)
     letter(fig, 101, 134, "(b)")
     # ---------- (c) output percentiles (square-root axis) + zero shares ----------
