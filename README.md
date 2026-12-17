@@ -5,7 +5,7 @@ simulation: nine operating and environmental inputs → ten performance and
 seakeeping outputs, with explicit modelling of the simulator's two
 infeasibility modes and a safety-aware asymmetric loss.
 
-**Paper:** *AI-driven surrogate model for S175 ship performance prediction* —
+**Paper:** *Data-driven multi-layer perceptron surrogate model for the S175 ship performance prediction* —
 Mohammed Abdalsalam¹\*, Aleksander Kniat², Przemysław Krata², Joanna Szłapczyńska¹
 ¹ Gdańsk University of Technology, Faculty of Electronics, Telecommunications
 and Informatics, Gdańsk, Poland

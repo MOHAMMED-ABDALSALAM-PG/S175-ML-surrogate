@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or the trained surrogate models, please cite the accompanying paper (in preparation)."
-title: "AI-driven surrogate model for S175 ship performance prediction"
+title: "Data-driven multi-layer perceptron surrogate model for the S175 ship performance prediction"
 type: software
 repository-code: "https://github.com/MOHAMMED-ABDALSALAM-PG/S175-ML-surrogate"
 authors:
