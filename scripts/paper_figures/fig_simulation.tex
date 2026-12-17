@@ -1,6 +1,12 @@
 \documentclass[tikz,border=2pt]{standalone}
 \input{figstyle}
 \input{figart}
+% small MLP: #1 left x, #2 centre y, #3 list of height/size/fill; sizes printed under the layers
+\newcommand{\mlp}[3]{\foreach \h/\n/\f [count=\k, remember=\h as \hp (initially 0)] in {#3}{
+  \pgfmathsetmacro\xx{#1+(\k-1)*.5}
+  \ifnum\k>1 \draw[line width=.4pt,black!45] (\xx-.3,{#2+\hp/2}) -- (\xx,{#2+\h/2}) (\xx-.3,{#2-\hp/2}) -- (\xx,{#2-\h/2});\fi
+  \draw[fill=\f,line width=.6pt] (\xx,{#2-\h/2}) rectangle ++(.2,\h);
+  \node[font=\scriptsize,anchor=north] at (\xx+.1,#2-.53) {\n};}}
 \begin{document}
 \begin{tikzpicture}
 % ================= (a) S175 performance simulation =================
@@ -59,7 +65,7 @@
 \cells{3.75,-8.75}{1,2,3,4,5,6,7,8,9,10}{10}{.2}\node[sm,anchor=west] at (5.78,-8.62) {18.07\%};
 \node[sm,anchor=north west,align=left] at (3.68,-8.95) {ten outputs per case;\\hatched: undefined output,\\encoded as $-1$};
 % ================= (c) surrogate selection =================
-\draw[line width=.5pt,black!50] (6.85,-5.25) -- (6.85,-12.25);
+\draw[line width=.5pt,black!50] (6.85,-5.25) -- (6.85,-14.5);
 \node[hd] at (7.05,-5.45) {(c) Selection on the screening subsample};
 \node[b=dev] (scr) at (12.15,-6.3) {stratified screening subsample: $\approx$5\%, 6{,}306{,}419 cases};
 \draw[br] (6.62,-6.05) -- (6.62,-8.8);
@@ -79,7 +85,16 @@
  \node[lab,anchor=north] at (.65,-.02) {$\alpha_{\mathrm{speed}}$};
  \node[lab,anchor=south] at (.65,.8) {$\alpha_{\mathrm{other}}$};
 \end{scope}
-\node[b=dev,minimum width=9.7cm] (sel) at (12.15,-11.65) {selected: two-stage MLP, regressor 512--256--128,\\$\alpha_{\mathrm{speed}}=1.5$ and $\alpha_{\mathrm{other}}=0.33$ (the only eligible pair)};
+\node[draw,rounded corners=2pt,line width=.8pt,fill=dev!45,minimum width=9.8cm,minimum height=3.3cm] (sel) at (12.15,-12.85) {};
+\node[anchor=north,font=\small] at (12.15,-11.27) {selected: two-stage MLP (only eligible loss-weight pair)};
+\mlp{7.6}{-13.0}{.36/9/plain,1.0/512/white,.72/256/white,.5/128/white,.16/1/val}
+\node[sm,align=center] at (8.6,-12.15) {$C_1$: complete\\infeasibility};
+\mlp{10.25}{-13.0}{.36/9/plain,1.0/512/white,.72/256/white,.5/128/white,.34/64/white,.16/1/val}
+\node[sm,align=center] at (11.5,-12.15) {$C_2$: fuel-only\\infeasibility};
+\draw[dashed,line width=.5pt,black!55] (13.5,-11.85) -- (13.5,-13.75);
+\mlp{14.15}{-13.0}{.36/9/plain,1.0/512/white,.72/256/white,.5/128/white,.4/10/data}
+\node[sm,align=center] at (15.25,-12.15) {$R$: regressor, $\alpha_{\mathrm{speed}}=1.5$,\\$\alpha_{\mathrm{other}}=0.33$};
+\node[font=\scriptsize,anchor=south] at (12.15,-14.45) {numbers below the layers: neurons per layer, from input to output};
 \draw[ar] (fam.south) -- node[al,right] {two-stage MLP} (fam.south |- sel.north);
 \draw[ar] (arc.south) -- node[al,right,pos=.55] {512--256--128} (arc.south |- sel.north);
 \draw[ar] (los.south) -- node[al,left,pos=.55] {(1.5, 0.33)} (los.south |- sel.north);
