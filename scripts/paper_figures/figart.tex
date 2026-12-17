@@ -7,7 +7,6 @@
  \foreach \x in {1.0,1.32,...,3.5}{\foreach \y in {.62,.80}{\draw[fill=data,line width=.45pt] (\x,\y) rectangle ++(.3,.18);}}
  \foreach \x in {.40,.56,.72}{\draw[line width=.4pt] (\x,1.08) rectangle ++(.1,.1);}
  \draw[line width=.7pt] (.13,.06) -- (.13,.26); \draw[fill=black] (.13,.16) ellipse (.03 and .1);
- \draw[line width=.6pt] (.02,.3) -- (-.05,.3) -- (-.05,.06) -- (0.04,.06);
 \end{scope}}
 % sea surface line between x=#1 and x=#2 at height #3
 \newcommand{\sea}[3]{\draw[line width=.8pt,smooth,samples=60,domain=#1:#2] plot (\x,{#3+.06*sin(\x*520)});}

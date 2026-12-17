@@ -21,21 +21,20 @@
 \node[font=\small\itshape,anchor=north west] at (0,-2.65) {Stage 1};
 \node[b=dev,anchor=north,text width=2.45cm] (c1) at (1.45,-3.25) {$C_1$: complete\\infeasibility\\512--256--128\\all training cases};
 \node[b=dev,anchor=north,text width=2.45cm] (c2) at (4.25,-3.25) {$C_2$: fuel-only\\infeasibility\\512--256--128--64\\cases with a speed};
-\layers{1.0,-5.65}{.6,.45,.3,.12}{white}
-\layers{3.75,-5.65}{.6,.45,.3,.22,.12}{white}
+\layers{0.75,-5.65}{.6,.45,.3,.12}{white}\node[font=\scriptsize,anchor=west,align=left,inner sep=0] at (1.85,-5.65) {3 hidden\\layers,\\output};
+\layers{3.55,-5.65}{.6,.45,.3,.22,.12}{white}\node[font=\scriptsize,anchor=west,align=left,inner sep=0] at (4.9,-5.65) {4 hidden\\layers,\\output};
 \node[b=val] (thr) at (2.85,-6.75) {$\tau_1=0.97$, $\tau_2=0.92$: highest thresholds with\\infeasible-class recall $\geq0.99$ on validation};
-\draw[ar] (1.45,-6.0) -- (1.45,-6.35); \draw[ar] (4.25,-6.0) -- (4.25,-6.35);
-\begin{scope}[shift={(6.45,-5.2)}]
+\draw[ar] (1.2,-6.0) -- (1.2,-6.35); \draw[ar] (4.05,-6.0) -- (4.05,-6.35);
+\begin{scope}[shift={(6.75,-5.2)}]
  \draw[->,line width=.5pt] (0,0) -- (1.25,0) node[sm,anchor=north] {$\tau$}; \draw[->,line width=.5pt] (0,0) -- (0,1.0) node[sm,anchor=south] {recall};
  \draw[line width=.85pt] (0.05,.92) .. controls (0.7,.92) and (0.9,.88) .. (1.18,.2);
  \draw[dashed,line width=.5pt] (0,.78) -- (1.2,.78); \draw[dashed,line width=.5pt] (.95,0) -- (.95,.78);
  \node[sm,anchor=south west] at (1.0,.78) {0.99};
 \end{scope}
-\draw[line width=.5pt,black!40] (8.45,-3.25) -- (8.45,-7.15);
 % stage 2 (right)
 \node[font=\small\itshape,anchor=north west] at (8.6,-2.15) {Stage 2};
 \node[b=dev,anchor=north] (R) at (10.2,-3.25) {$R$: ten-output regressor\\512--256--128\\fully valid and\\fuel-only cases};
-\layers{12.1,-3.95}{.6,.45,.3,.75}{white}
+\layers{12.1,-3.95}{.6,.45,.3,.75}{white}\node[font=\scriptsize,anchor=north,align=center] at (12.55,-4.4) {3 hidden layers,\\output};
 \draw[ar] (11.73,-3.95) -- (12.05,-3.95);
 \foreach \k in {1,...,9}{\draw[fill=data,line width=.5pt] (13.4,{-3.32-(\k-1)*.12}) rectangle ++(.42,.12);}
 \draw[dashed,fill=white,line width=.6pt] (13.4,-4.52) rectangle ++(.42,.12);
