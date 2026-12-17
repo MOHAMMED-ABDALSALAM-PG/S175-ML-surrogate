@@ -5,7 +5,7 @@ The manuscript reformats the generated tables for siunitx (S columns,
 script strips the tabular preamble and all LaTeX markup, normalises number
 formatting, and compares the remaining numeric cells row by row.
 
-  python scripts/verify_tables.py paper/main.tex
+  python scripts/verify_tables.py path/to/main.tex
 """
 from __future__ import annotations
 

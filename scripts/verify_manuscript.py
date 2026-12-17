@@ -9,7 +9,7 @@ Numbers that exist only in prose (hardware model names, wall-clock minutes,
 dataset provenance counts) cannot be checked this way and are listed at the end
 as "unverifiable from artefacts" rather than silently passed.
 
-  python scripts/verify_manuscript.py paper/main.tex
+  python scripts/verify_manuscript.py path/to/main.tex
 """
 from __future__ import annotations
 

@@ -1,0 +1,30 @@
+% small line drawings shared by the diagrams
+% container ship in side view, origin at the stern keel, length 4 units
+\newcommand{\ship}[2]{\begin{scope}[shift={(#1)},scale=#2]
+ \draw[fill=white,line width=.9pt] (0.05,.62) -- (0.02,.30) .. controls (0.05,.08) and (.2,0) .. (.45,0) -- (3.45,0) .. controls (3.75,0) and (3.88,.18) .. (3.9,.35) -- (4.05,.66) -- cycle;
+ \draw[fill=white,line width=.7pt] (.32,.62) rectangle (.86,1.32); \draw[line width=.7pt] (.26,1.32) -- (.92,1.32);
+ \draw[fill=plain,line width=.6pt] (.50,1.32) rectangle (.66,1.52);
+ \foreach \x in {1.0,1.32,...,3.5}{\foreach \y in {.62,.80}{\draw[fill=data,line width=.45pt] (\x,\y) rectangle ++(.3,.18);}}
+ \foreach \x in {.40,.56,.72}{\draw[line width=.4pt] (\x,1.08) rectangle ++(.1,.1);}
+ \draw[line width=.7pt] (.13,.06) -- (.13,.26); \draw[fill=black] (.13,.16) ellipse (.03 and .1);
+ \draw[line width=.6pt] (.02,.3) -- (-.05,.3) -- (-.05,.06) -- (0.04,.06);
+\end{scope}}
+% sea surface line between x=#1 and x=#2 at height #3
+\newcommand{\sea}[3]{\draw[line width=.8pt,smooth,samples=60,domain=#1:#2] plot (\x,{#3+.06*sin(\x*520)});}
+% three-dimensional factorial lattice, origin at the front lower left corner
+\newcommand{\lattice}[2]{\begin{scope}[shift={(#1)},scale=#2]
+ \foreach \z in {0,1,2}{\begin{scope}[shift={(.35*\z,.25*\z)}]
+  \foreach \i in {0,...,3}{\draw[line width=.35pt,black!55] (\i*.5,0) -- (\i*.5,1.5); \draw[line width=.35pt,black!55] (0,\i*.5) -- (1.5,\i*.5);}
+  \foreach \i in {0,...,3}{\foreach \j in {0,...,3}{\fill (\i*.5,\j*.5) circle (.045);}}
+ \end{scope}}
+ \foreach \i in {0,...,3}{\foreach \j in {0,...,3}{\draw[line width=.3pt,black!45] (\i*.5,\j*.5) -- ++(.7,.5);}}
+\end{scope}}
+% neural network as layer blocks: #1 position (left centre), #2 list of heights, #3 fill
+\newcommand{\layers}[3]{\begin{scope}[shift={(#1)}]
+ \foreach \h [count=\k] in {#2}{\draw[fill=#3,line width=.6pt] ({(\k-1)*.26},{-\h/2}) rectangle ++(.16,\h);}
+\end{scope}}
+% horizontal strip of n cells (#3) of width #4 at #1; cells listed in #2 are hatched
+\newcommand{\cells}[4]{\begin{scope}[shift={(#1)}]
+ \foreach \k in {1,...,#3}{\draw[fill=white,line width=.5pt] ({(\k-1)*#4},0) rectangle ++(#4,.26);}
+ \foreach \k in {#2}{\ifnum\k>0 \draw[hatch,line width=.5pt] ({(\k-1)*#4},0) rectangle ++(#4,.26);\fi}
+\end{scope}}

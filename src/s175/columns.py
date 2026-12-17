@@ -31,7 +31,7 @@ OUTPUT_COLS = [
     "slam",         # slamming probability [%]
     "green_water",  # green water probability [%]
     "prop_emerg",   # propeller emergence probability [%]
-    "fuel",         # fuel consumption [kg/nm]
+    "fuel",         # fuel consumption [kg/nmi]
 ]
 
 ALL_COLS = INPUT_COLS_ALL + OUTPUT_COLS
@@ -46,7 +46,7 @@ FUEL_IDX = OUTPUT_COLS.index("fuel")
 UNITS = {
     "speed": "kn", "power": "kW", "torque": "kNm", "lat_acc": "g",
     "MSI": "%", "roll": "deg", "slam": "%", "green_water": "%",
-    "prop_emerg": "%", "fuel": "kg/nm",
+    "prop_emerg": "%", "fuel": "kg/nmi",
 }
 
 # Physical bounds. None means unbounded on that side.

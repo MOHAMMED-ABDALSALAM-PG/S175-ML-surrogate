@@ -1,17 +1,17 @@
-# S175 ML Surrogate — data-driven surrogate of the S175 ship performance model
+# AI-driven surrogate of the S175 ship performance model
 
-Machine-learning surrogate of the S175 WeatherRouting ship-performance
+AI-driven surrogate of the S175 WeatherRouting ship-performance
 simulation: nine operating and environmental inputs → ten performance and
 seakeeping outputs, with explicit modelling of the simulator's two
 infeasibility modes and a safety-aware asymmetric loss.
 
-**Paper (manuscript sources in [`paper/`](paper/)):** *Data-driven machine learning surrogate model for
-the S175 ship performance prediction* — Mohammed Abdalsalam¹, Aleksander
-Kniat², Przemysław Krata², Joanna Szłapczyńska¹\*
+**Paper:** *AI-driven surrogate model for S175 ship performance prediction* —
+Mohammed Abdalsalam¹\*, Aleksander Kniat², Przemysław Krata², Joanna Szłapczyńska¹
 ¹ Gdańsk University of Technology, Faculty of Electronics, Telecommunications
-and Informatics, Department of Computer Architecture
+and Informatics, Gdańsk, Poland
 ² Gdańsk University of Technology, Faculty of Mechanical Engineering and Ship
-Technology  \* corresponding author
+Technology, Gdańsk, Poland
+\* corresponding author: mohammed.abdalsalam@pg.edu.pl
 
 **Physical model:** the training data and all reference outputs come from the
 *WeatherRouting* computations of ship speed, fuel consumption & safety indexes
@@ -65,7 +65,12 @@ scripts/
                       for RF/XGB/MLP on one shared partition, 3 seeds
                       (run_screening_comparison.sh runs all 18 jobs; results in
                       results/evaluation/screening_comparison/)
-  verify_tables.py / verify_manuscript.py  check paper/main.tex against results
+  verify_tables.py / verify_manuscript.py  check a manuscript .tex against results
+  paper_figures/    manuscript figures: TikZ diagrams (Figs 1, 3, 4) and data
+                    figures (Figs 2, 5-11); build.sh regenerates all of them
+                    from results/figure_data and results/evaluation; the
+                    extract_*.py scripts recompute results/figure_data from
+                    the raw table and the seed-0 checkpoints
   run_alpha_grid.sh   joint loss-weight grid: screening split → 30 pairs ×
                       5 seeds → prespecified selection rule → grid table and
                       figure (scripts 19–24, in order)
@@ -73,8 +78,10 @@ runs/               trained checkpoints (~700 KB each) + full provenance:
                     config, seed, split sha256, environment, history, metrics
 splits/             split manifests with sha256 (index arrays regenerable)
 results/evaluation/ all metric tables (CSV/JSON)
-figures/            all paper figures, 300 dpi PNG + vector PDF
-paper/              manuscript sources (main.tex, sample.bib, included figures)
+results/figure_data/ summaries behind the manuscript figures (dataset feasibility,
+                    output distributions, Spearman correlations, residual
+                    quantiles, error by wave height, 2-D prediction histograms)
+figures/            manuscript and supplementary figures, 300 dpi PNG + vector PDF
 tests/              executable assertions, incl. the asymmetric-loss direction contrast
 ```
 
@@ -146,9 +153,8 @@ factorial design described in the paper (15.9 GB of simulator output, shaft
 generator off). It was generated specifically for this project and is **not
 included in this repository**, and neither is the simulator itself.
 
-The dataset is available on reasonable request from the project leader of the ROUTING project
-author:**Prof. Joanna Szłapczyńska**, Polish project leader of the ROUTING project
-(joanna.szlapczynska@pg.edu.pl).
+The dataset is available on reasonable request from the corresponding author,
+**Mohammed Abdalsalam** (mohammed.abdalsalam@pg.edu.pl).
 
 What *is* included: the split definitions with SHA-256 checksums (the index
 arrays are regenerated from the recorded seeds), the trained checkpoints of

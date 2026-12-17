@@ -1,0 +1,96 @@
+\documentclass[tikz,border=2pt]{standalone}
+\input{figstyle}
+\input{figart}
+\begin{document}
+\begin{tikzpicture}
+% ================= (a) final data partition =================
+\node[hd] at (0,0) {(a) Final data partition};
+\node[b=data] (all) at (1.55,-1.15) {labelled dataset\\126{,}153{,}720 cases};
+\draw[fill=dev,line width=.8pt] (4.6,-1.4) rectangle (11.0,-.9); \node[lab] at (7.8,-1.15) {training 80\%};
+\draw[fill=val,line width=.8pt] (11.0,-1.4) rectangle (12.6,-.9); \node[lab] at (11.8,-1.15) {validation 10\%};
+\draw[fill=data,line width=.8pt] (12.6,-1.4) rectangle (14.2,-.9); \node[lab] at (13.4,-1.15) {test 10\%};
+\draw[ar] (all) -- node[al,above] {split} (4.6,-1.15);
+\node[sm,anchor=south] at (9.4,-.85) {stratified by feasibility class, $H_s$ band and wind-speed band};
+% ================= (b) two-stage training =================
+\draw[line width=.5pt,black!50] (0,-1.95) -- (17.5,-1.95);
+\node[hd] at (0,-2.15) {(b) Two-stage training with the selected configuration};
+\draw[line width=.9pt] (6.0,-1.4) -- (6.0,-2.95);
+\draw[line width=.9pt] (1.45,-2.95) -- (10.2,-2.95);
+\node[al,anchor=south] at (7.45,-2.95) {training cases (scaled)};
+\draw[ar] (1.45,-2.95) -- (1.45,-3.25); \draw[ar] (4.25,-2.95) -- (4.25,-3.25); \draw[ar] (10.2,-2.95) -- (10.2,-3.25);
+% stage 1 (left)
+\node[font=\small\itshape,anchor=north west] at (0,-2.65) {Stage 1};
+\node[b=dev,anchor=north,text width=2.45cm] (c1) at (1.45,-3.25) {$C_1$: complete\\infeasibility\\512--256--128\\all training cases};
+\node[b=dev,anchor=north,text width=2.45cm] (c2) at (4.25,-3.25) {$C_2$: fuel-only\\infeasibility\\512--256--128--64\\cases with a speed};
+\layers{1.0,-5.65}{.6,.45,.3,.12}{white}
+\layers{3.75,-5.65}{.6,.45,.3,.22,.12}{white}
+\node[b=val] (thr) at (2.85,-6.75) {$\tau_1=0.97$, $\tau_2=0.92$: highest thresholds with\\infeasible-class recall $\geq0.99$ on validation};
+\draw[ar] (1.45,-6.0) -- (1.45,-6.35); \draw[ar] (4.25,-6.0) -- (4.25,-6.35);
+\begin{scope}[shift={(6.45,-5.2)}]
+ \draw[->,line width=.5pt] (0,0) -- (1.25,0) node[sm,anchor=north] {$\tau$}; \draw[->,line width=.5pt] (0,0) -- (0,1.0) node[sm,anchor=south] {recall};
+ \draw[line width=.85pt] (0.05,.92) .. controls (0.7,.92) and (0.9,.88) .. (1.18,.2);
+ \draw[dashed,line width=.5pt] (0,.78) -- (1.2,.78); \draw[dashed,line width=.5pt] (.95,0) -- (.95,.78);
+ \node[sm,anchor=south west] at (1.0,.78) {0.99};
+\end{scope}
+\draw[line width=.5pt,black!50] (8.45,-2.2) -- (8.45,-7.15);
+% stage 2 (right)
+\node[font=\small\itshape,anchor=north west] at (8.6,-2.15) {Stage 2};
+\node[b=dev,anchor=north] (R) at (10.2,-3.25) {$R$: ten-output regressor\\512--256--128\\fully valid and\\fuel-only cases};
+\layers{12.1,-3.95}{.6,.45,.3,.75}{white}
+\draw[ar] (11.73,-3.95) -- (12.05,-3.95);
+\foreach \k in {1,...,9}{\draw[fill=data,line width=.5pt] (13.4,{-3.32-(\k-1)*.12}) rectangle ++(.42,.12);}
+\draw[dashed,fill=white,line width=.6pt] (13.4,-4.52) rectangle ++(.42,.12);
+\draw[ar] (13.07,-3.95) -- (13.35,-3.95);
+\node[sm,anchor=west] at (13.9,-3.6) {nine outputs};
+\node[sm,anchor=west,align=left] at (13.9,-4.42) {fuel, masked\\when undefined};
+\begin{scope}[shift={(10.0,-6.75)}]
+ \draw[->,line width=.5pt] (-1.3,0) -- (1.45,0) node[sm,anchor=north] {$e=\hat y-y$};
+ \draw[->,line width=.5pt] (0,0) -- (0,1.5) node[sm,anchor=west] {loss $\ell$};
+ \draw[line width=.85pt,domain=-1.05:0,samples=40] plot (\x,{1.25*\x*\x});
+ \draw[line width=.85pt,domain=0:.9,samples=40] plot (\x,{1.25*1.5*\x*\x});
+ \draw[line width=.85pt,dashed,domain=0:1.3,samples=40] plot (\x,{1.25*.33*\x*\x});
+ \node[sm,anchor=west] at (1.15,1.2) {speed, $\alpha_{\mathrm{speed}}=1.5$};
+ \node[sm,anchor=west,align=left] at (1.4,.55) {other nine,\\$\alpha_{\mathrm{other}}=0.33$};
+\end{scope}
+\draw[ar] (10.0,-5.2) -- (10.0,-4.98);
+\node[sm,anchor=north west,align=left] at (13.3,-5.75) {$\ell_{ij}=\alpha_j e_{ij}^2$ if $e_{ij}>0$, else $e_{ij}^2$\\[3pt]$L=\sum_{i,j} m_{ij}\ell_{ij}\,/\sum_{i,j} m_{ij}$\\[3pt]$m_{ij}=0$ for undefined fuel};
+\draw[ar] (11.8,-1.4) -- (11.8,-2.45) -- node[al,above,pos=.5] {validation cases} (16.9,-2.45) -- (16.9,-7.28) -- (-0.2,-7.28) |- (thr.west);
+% ================= (c) prediction =================
+\draw[line width=.5pt,black!50] (0,-7.5) -- (17.5,-7.5);
+\node[hd] at (0,-7.65) {(c) Prediction for a new input $\mathbf{x}$};
+\node[b] (x) at (0.75,-8.6) {$\mathbf{x}$};
+\node[b=plain] (q1) at (3.0,-8.6) {$C_1(\mathbf{x})>\tau_1$?};
+\node[b=dev] (r) at (6.6,-8.6) {$R(\mathbf{x})$, inverse-scaled\\and clamped};
+\node[b=plain] (q2) at (9.4,-8.6) {$C_2(\mathbf{x})>\tau_2$?};
+\node[b=data] (o10) at (13.3,-8.6) {ten predicted outputs};
+\node[b=data] (o0) at (3.0,-9.75) {all outputs $-1$};
+\node[b=data] (o9) at (9.4,-9.75) {fuel $-1$, nine predicted outputs};
+\draw[ar] (x) -- (q1); \draw[ar] (q1) -- node[al,above] {no} (r); \draw[ar] (r) -- (q2);
+\draw[ar] (q2) -- node[al,above] {no} (o10);
+\draw[ar] (q1) -- node[al,right] {yes} (o0); \draw[ar] (q2) -- node[al,right] {yes} (o9);
+% ================= (d) evaluation =================
+\draw[line width=.5pt,black!50] (0,-10.35) -- (17.5,-10.35);
+\node[hd] at (0,-10.55) {(d) Evaluation against the simulator};
+\node[b=data,anchor=north] (ho) at (2.6,-11.15) {structured holdouts:\\unseen $H_s$, $\chi$, draft and wind levels;\\block; corner};
+\node[b=data,anchor=north,text width=4.1cm] (fr) at (7.9,-11.15) {fresh simulator runs off the grid:\\4{,}608 midpoint, 54{,}675 irregular};
+\node[b=data,anchor=north] (pt) at (15.55,-11.15) {primary test: 11{,}984{,}559 cases\\(test split without\\screening cases)};
+\node[sm] at (2.6,-12.55) {re-partitioned and retrained per regime};
+\begin{scope}[shift={(1.8,-14.15)}]
+ \foreach \i in {0,...,6}{\foreach \j in {0,...,4}{\fill (\i*.27,\j*.27) circle (.035);}}
+ \draw[hatch,line width=.5pt] (.95,.4) rectangle (1.7,1.15);
+ \node[sm,anchor=north] at (.8,-.05) {block holdout in $H_s\times\chi$};
+\end{scope}
+\begin{scope}[shift={(7.1,-14.15)}]
+ \foreach \i in {0,...,6}{\foreach \j in {0,...,4}{\fill (\i*.27,\j*.27) circle (.035);}}
+ \foreach \i in {0,...,5}{\foreach \j in {0,...,3}{\draw[line width=.5pt,fill=white] (\i*.27+.135,\j*.27+.135) circle (.05);}}
+ \node[sm,anchor=north] at (.8,-.05) {grid (dots), midpoints (circles)};
+\end{scope}
+\node[b=val,text width=3.1cm] (cmp) at (13.3,-13.1) {surrogate outputs compared with simulator outputs};
+\draw[ar] (o10) -- node[al,right,pos=.55] {predictions} (cmp);
+\draw[ar] (fr.south) ++(1.3,0) |- ([yshift=.15cm]cmp.west);
+\draw[ar] (ho.east) ++(0,-.2) -- ++(.15,0) |- ([yshift=-.2cm]cmp.west);
+\draw[ar] (pt.south) |- (cmp.east);
+\draw[ar] (14.2,-1.15) -- (17.35,-1.15) -- (17.35,-10.85) -| node[al,above,pos=.25] {test cases} (pt.north);
+\node[sm,anchor=north] at (13.3,-13.8) {accuracy, feasibility, error direction, interpolation baseline, computing time};
+\end{tikzpicture}
+\end{document}

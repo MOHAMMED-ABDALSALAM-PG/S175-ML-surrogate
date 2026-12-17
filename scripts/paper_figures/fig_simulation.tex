@@ -1,0 +1,86 @@
+\documentclass[tikz,border=2pt]{standalone}
+\input{figstyle}
+\input{figart}
+\begin{document}
+\begin{tikzpicture}
+% ================= (a) S175 performance simulation =================
+\node[hd] at (0,0) {(a) S175 performance simulation};
+\ship{0.3,-2.6}{.86}
+\sea{0.0}{3.95}{-2.33}
+\foreach \y in {-0.72,-0.92,-1.12}{\draw[->,line width=.7pt] (3.35,\y) -- ++(-.55,0);}
+\node[sm,anchor=east] at (2.75,-0.92) {wind};
+\node[sm,anchor=west] at (2.6,-2.72) {waves};
+\node[lab,anchor=north west,align=left] at (0.05,-3.0) {loading: draft, trim\\propulsion: engine speed, $P/D$\\environment: $H_s$, $T_p$, $\chi$,\\\quad wind speed and direction};
+% upper path: speed iteration
+\node[b] (res) at (6.5,-1.75) {resistance:\\calm water,\\wind, waves};
+\node[b] (prop) at (9.15,-1.75) {propeller and\\engine: required\\engine speed};
+\node[b=plain] (chk) at (11.75,-1.75) {required $=$\\commanded?};
+\node[b] (sfc) at (14.75,-1.75) {engine envelope, SFC\\map: fuel per n.\,mile};
+\draw[ar] (res) -- node[al,above] {$V_S$} (prop);
+\draw[ar] (prop) -- (chk);
+\draw[ar] (chk) -- node[al,above] {yes} (sfc);
+\draw[ar] (chk.north) -- ++(0,.42) -| node[al,above,pos=.25] {no: update ship speed $V_S$} (res.north);
+\draw[ar] (4.2,-1.75) -- node[al,above] {operating\\condition} (res.west);
+\draw[line width=.9pt] (4.62,-1.75) -- (4.62,-4.3);
+\draw[ar] (4.62,-4.3) -- (5.0,-4.3);
+% lower path: seakeeping
+\begin{scope}[shift={(5.15,-4.75)}]
+ \draw[->,line width=.5pt] (0,0) -- (1.5,0); \draw[->,line width=.5pt] (0,0) -- (0,.85);
+ \draw[line width=.85pt,smooth,samples=80,domain=.36:1.45] plot (\x,{.228*pow(\x,-5)*exp(-1.25*pow(.6/\x,4))});
+ \node[sm,anchor=north] at (.75,-.03) {wave spectrum};
+\end{scope}
+\node[font=\small] at (6.95,-4.35) {$\times$};
+\begin{scope}[shift={(7.3,-4.75)}]
+ \draw[->,line width=.5pt] (0,0) -- (1.5,0); \draw[->,line width=.5pt] (0,0) -- (0,.85);
+ \draw[line width=.85pt,smooth,samples=80,domain=.02:1.45] plot (\x,{.1+.72/(1+pow((\x-.65)/.13,2))});
+ \node[sm,anchor=north] at (.75,-.03) {$|\mathrm{RAO}|^2$ (strip theory)};
+\end{scope}
+\node[b] (mom) at (10.3,-4.3) {spectral\\moments};
+\node[b] (sk) at (12.75,-4.3) {seakeeping indices\\(six outputs)};
+\draw[ar] (8.95,-4.3) -- (mom); \draw[ar] (mom) -- (sk);
+% outputs
+\node[b=data,minimum height=.9cm,minimum width=2.2cm] (out) at (14.75,-3.45) {10 outputs\\or $-1$};
+\draw[ar] (sfc) -- node[sm,right,align=left] {fuel $-1$ outside\\the SFC map} (out);
+\draw[ar] (sk.east) -| ([xshift=-.55cm]out.south);
+\draw[ar,dashed] (chk.south) |- node[al,above,pos=.75] {no speed found:\\all outputs $-1$} ([yshift=.25cm]out.west);
+% ================= (b) factorial data =================
+\draw[line width=.5pt,black!50] (0,-5.25) -- (17.4,-5.25);
+\node[hd] at (0,-5.45) {(b) Factorial simulation data};
+\lattice{0.4,-8.55}{1.05}
+\node[lab] at (1.5,-8.85) {9 varying inputs,};
+\node[lab] at (1.5,-9.25) {full factorial:};
+\node[lab] at (1.5,-9.65) {126{,}153{,}720 cases};
+\draw[ar] (2.95,-7.45) -- node[al,above] {label} (3.6,-7.45);
+\node[sm,anchor=south west] at (3.68,-6.25) {fully valid};
+\cells{3.75,-6.55}{0}{10}{.2}\node[sm,anchor=west] at (5.78,-6.42) {67.20\%};
+\node[sm,anchor=south west] at (3.68,-7.35) {fuel-only infeasible};
+\cells{3.75,-7.65}{10}{10}{.2}\node[sm,anchor=west] at (5.78,-7.52) {14.73\%};
+\node[sm,anchor=south west] at (3.68,-8.45) {completely infeasible};
+\cells{3.75,-8.75}{1,2,3,4,5,6,7,8,9,10}{10}{.2}\node[sm,anchor=west] at (5.78,-8.62) {18.07\%};
+\node[sm,anchor=north west,align=left] at (3.68,-8.95) {ten outputs per case;\\hatched: undefined output,\\encoded as $-1$};
+% ================= (c) surrogate selection =================
+\draw[line width=.5pt,black!50] (6.85,-5.25) -- (6.85,-11.95);
+\node[hd] at (7.05,-5.45) {(c) Selection on the screening subsample};
+\node[b=dev] (scr) at (12.15,-6.3) {stratified screening subsample: $\approx$5\%, 6{,}306{,}419 cases};
+\draw[ar] (6.68,-7.5) |- node[al,above,pos=.8] {sample} (scr.west);
+\foreach \x in {8.65,12.15,15.65}{
+ \draw[ar] (\x,-6.62) -- (\x,-7.02);
+ \begin{scope}[shift={(\x-1.05,-7.3)}]\draw[fill=dev,line width=.5pt] (0,0) rectangle (1.68,.26); \draw[fill=val,line width=.5pt] (1.68,0) rectangle (1.89,.26); \draw[fill=data,line width=.5pt] (1.89,0) rectangle (2.1,.26);\end{scope}
+ \node[lab] at (\x,-7.52) {own 80/10/10 split};}
+\node[b,anchor=north] (fam) at (8.65,-7.8) {model family\\RF, XGBoost, MLP;\\single regressor or\\classifier $+$ regressor;\\3 seeds};
+\node[b,anchor=north] (arc) at (12.15,-7.8) {network architecture\\hidden-layer search};
+\layers{11.65,-9.55}{.8,.6,.42}{white}
+\draw[line width=.5pt] (12.33,-9.55) -- (12.55,-9.55); \fill (12.6,-9.55) circle (.05);
+\node[b,anchor=north] (los) at (15.65,-7.8) {loss weights\\30 pairs $\times$ 5 seeds;\\rule: ten outputs on the\\conservative side, every seed};
+\begin{scope}[shift={(15.0,-10.15)}]
+ \foreach \i in {0,...,4}{\foreach \j in {0,...,5}{\draw[fill=white,line width=.4pt] (\i*.26,\j*.13) rectangle ++(.26,.13);}}
+ \draw[fill=dev,line width=1.2pt] (.26,0) rectangle ++(.26,.13);
+ \node[lab,anchor=north] at (.65,-.02) {$\alpha_{\mathrm{speed}}$};
+ \node[lab,anchor=east] at (-.04,.39) {$\alpha_{\mathrm{other}}$};
+\end{scope}
+\node[b=dev] (sel) at (12.15,-11.55) {selected: two-stage MLP; regressor 512--256--128; $\alpha_{\mathrm{speed}}=1.5$, $\alpha_{\mathrm{other}}=0.33$ (only eligible pair)};
+\draw[ar] (fam.south) -- node[al,right] {two-stage MLP} (fam.south |- sel.north);
+\draw[ar] (12.15,-10.0) -- node[al,right] {512--256--128} (12.15,-11.25);
+\draw[ar] (15.65,-10.5) -- node[al,right] {(1.5, 0.33)} (15.65,-11.25);
+\end{tikzpicture}
+\end{document}

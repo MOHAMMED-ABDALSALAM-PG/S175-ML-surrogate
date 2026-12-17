@@ -32,7 +32,7 @@ NICE = {"speed": "Ship speed [kn]", "power": "Brake power [kW]",
         "slam": "Slamming prob.\\ [\\%]",
         "green_water": "Green water prob.\\ [\\%]",
         "prop_emerg": "Prop.\\ emergence [\\%]",
-        "fuel": "Fuel consumption [kg/nm]"}
+        "fuel": "Fuel consumption [kg/nmi]"}
 NICE_SHORT = {"speed": "Ship speed", "power": "Brake power",
               "torque": "Brake torque", "lat_acc": "Lateral acc.\\ RMS",
               "MSI": "MSI", "roll": "Roll RMS", "slam": "Slamming prob.",

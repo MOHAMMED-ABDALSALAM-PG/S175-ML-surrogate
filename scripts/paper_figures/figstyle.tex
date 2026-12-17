@@ -1,0 +1,14 @@
+% shared style of the diagrams of this paper; drawn at the printed text width (17 cm)
+\usepackage[T1]{fontenc}\usepackage{times,amsmath,amssymb,bm}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,decorations.pathmorphing,fit,backgrounds,patterns,patterns.meta,shapes.geometric}
+\definecolor{data}{HTML}{CFE0F3}\definecolor{dev}{HTML}{FBD9AE}\definecolor{val}{HTML}{D3E7CE}\definecolor{plain}{HTML}{EFEFEF}
+\tikzset{every picture/.style={line width=.8pt,font=\small,>={Stealth[length=2.6mm,width=1.9mm]},line join=round},
+ b/.style={draw,fill=#1,rounded corners=1.5pt,align=center,inner sep=3.5pt,line width=1pt,font=\footnotesize},
+ b/.default=white,
+ hd/.style={font=\small,anchor=north west,inner sep=0pt},
+ al/.style={font=\footnotesize,align=center,inner sep=1.5pt},
+ lab/.style={font=\footnotesize,align=center,inner sep=1pt},
+ sm/.style={font=\scriptsize,align=center,inner sep=1pt},
+ ar/.style={->,line width=.9pt},
+ hatch/.style={pattern={Lines[angle=45,distance=2.2pt,line width=.45pt]}},
+ br/.style={decorate,decoration={brace,amplitude=4pt},line width=.7pt}}

@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2pt]{standalone}
+\input{figstyle}
+\input{figart}
+\begin{document}
+\begin{tikzpicture}
+% ---------- inputs ----------
+\node[hd] at (0,0) {Input parameters (levels)};
+\foreach \y/\t/\f in {-0.75/{$H_s=10$ m}/dev, -1.15/{$\vdots$}/dev!60, -1.55/{$H_s=5$ m}/data, -1.95/{$\vdots$}/val!70, -2.35/{$H_s=0$ m}/val}{
+ \draw[fill=\f,line width=.6pt] (0.3,\y-.18) rectangle (3.5,\y+.18); \node[lab] at (1.9,\y) {\t};}
+\node[lab,anchor=north west,align=left] at (0.05,-2.75) {sea state: $H_s$ (41, step 0.25 m), $T_p$ (11),\\\quad wave direction $\chi$ (37, step $5^\circ$)\\loading: draft (3), trim (3)\\propulsion: engine speed (4), $P/D$ (5)\\wind: $V_{\mathrm{wind}}$ (6), $\theta_{\mathrm{wind}}$ (7)\\constant: $GM_t=0.55$ m, shaft generator off};
+% ---------- wave direction fan ----------
+\node[hd] at (5.6,0) {Wave direction $\chi$};
+\begin{scope}[shift={(7.35,-2.55)}]
+ \draw[line width=.6pt] (0,0) circle (1.75);
+ \fill[data!60] (0,0) -- (90:1.6) arc (90:-90:1.6) -- cycle;
+ \foreach \a in {0,5,...,180}{\draw[line width=.35pt] (0,0) -- ({90-\a}:1.6);}
+ \foreach \a/\l in {0/{$0^\circ$},90/{$90^\circ$},180/{$180^\circ$}}{\node[sm] at ({90-\a}:2.05) {\l};}
+ \draw[line width=.4pt,black!40] (0,-1.75) -- (0,1.75); \draw[line width=.4pt,black!40] (-1.75,0) -- (0,0);
+ \fill[black] (-.09,-.09) rectangle (.09,.09);
+ \node[sm,align=center] at (-.85,.55) {37 directions,\\$0^\circ$ to $180^\circ$};
+\end{scope}
+% ---------- full factorial ----------
+\draw[ar] (3.75,-1.55) -- (5.25,-1.55);
+\draw[ar] (9.85,-2.55) -- node[al,above] {all\\combinations} node[al,below] {126{,}153{,}720\\cases} (11.45,-2.55);
+\node[b=plain,minimum width=2.2cm,minimum height=1.1cm] (m) at (12.6,-2.55) {S175 model\\evaluation};
+% ---------- outputs ----------
+\node[hd] at (14.4,0) {Ten outputs};
+\foreach \k/\t in {1/Ship speed,2/Brake power,3/Brake torque,4/Lateral acc.\ RMS,5/Motion sickness incidence,6/Roll RMS,7/Slamming probability,8/Green water probability,9/Propeller emergence prob.,10/Fuel consumption}{
+ \node[draw,line width=.6pt,fill=data!35,text width=3.5cm,align=left,minimum height=.36cm,font=\footnotesize,anchor=west,inner sep=2pt] (o\k) at (14.4,{-0.62-(\k-1)*.42}) {\k.\ \t};}
+\draw[ar] (m.east) -- (14.35,-2.55);
+\node[lab,anchor=north west,align=left] at (14.4,-4.85) {undefined outputs encoded as $-1$};
+\end{tikzpicture}
+\end{document}
