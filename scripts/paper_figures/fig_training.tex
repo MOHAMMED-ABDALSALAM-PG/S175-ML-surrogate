@@ -6,17 +6,17 @@
 % ================= (a) final data partition =================
 \node[hd] at (0,0) {(a) Final data partition};
 \node[b=data] (all) at (1.55,-1.15) {labelled dataset\\126{,}153{,}720 cases};
-\draw[fill=dev,line width=.8pt] (4.6,-1.4) rectangle (11.0,-.9); \node[lab] at (7.8,-1.15) {training 80\%};
-\draw[fill=val,line width=.8pt] (11.0,-1.4) rectangle (12.6,-.9); \node[lab] at (11.8,-1.15) {validation 10\%};
+\draw[fill=val,line width=.8pt] (4.6,-1.4) rectangle (6.2,-.9); \node[lab] at (5.4,-1.15) {validation 10\%};
+\draw[fill=dev,line width=.8pt] (6.2,-1.4) rectangle (12.6,-.9); \node[lab] at (9.4,-1.15) {training 80\%};
 \draw[fill=data,line width=.8pt] (12.6,-1.4) rectangle (14.2,-.9); \node[lab] at (13.4,-1.15) {test 10\%};
 \draw[ar] (all) -- node[al,above] {split} (4.6,-1.15);
 \node[sm,anchor=south] at (9.4,-.85) {stratified by feasibility class, $H_s$ band and wind-speed band};
 % ================= (b) two-stage training =================
 \draw[line width=.5pt,black!50] (0,-1.95) -- (17.5,-1.95);
 \node[hd] at (0,-2.15) {(b) Two-stage training with the selected configuration};
-\draw[line width=.9pt] (6.0,-1.4) -- (6.0,-2.95);
+\draw[line width=.9pt] (7.0,-1.4) -- (7.0,-2.95);
 \draw[line width=.9pt] (1.45,-2.95) -- (10.2,-2.95);
-\node[al,anchor=south] at (7.45,-2.95) {training cases (scaled)};
+\node[al,anchor=south] at (8.45,-2.95) {training cases (scaled)};
 \draw[ar] (1.45,-2.95) -- (1.45,-3.25); \draw[ar] (4.25,-2.95) -- (4.25,-3.25); \draw[ar] (10.2,-2.95) -- (10.2,-3.25);
 % stage 1 (left)
 \node[font=\small\itshape,anchor=north west] at (0,-2.65) {Stage 1};
@@ -54,9 +54,9 @@
 \end{scope}
 \draw[ar] (10.0,-5.2) -- (10.0,-4.98);
 \node[sm,anchor=north west,align=left] at (13.3,-5.75) {$\ell_{ij}=\alpha_j e_{ij}^2$ if $e_{ij}>0$, else $e_{ij}^2$\\[3pt]$L=\sum_{i,j} m_{ij}\ell_{ij}\,/\sum_{i,j} m_{ij}$\\[3pt]$m_{ij}=0$ for undefined fuel};
-\draw[ar] (11.8,-1.4) -- (11.8,-2.45) -- node[al,above,pos=.5] {validation cases} (16.9,-2.45) -- (16.9,-7.28) -- (-0.2,-7.28) |- (thr.west);
+\draw[ar] (5.4,-1.4) -- (5.4,-1.72) -- (-0.3,-1.72) -- node[al,rotate=90,above,pos=.45] {validation cases} (-0.3,-6.75) -- (thr.west);
 % ================= (c) prediction =================
-\draw[line width=.5pt,black!50] (0,-7.5) -- (17.5,-7.5);
+\draw[line width=.5pt,black!50] (0,-7.45) -- (17.5,-7.45);
 \node[hd] at (0,-7.65) {(c) Prediction for a new input $\mathbf{x}$};
 \node[b] (x) at (0.75,-8.6) {$\mathbf{x}$};
 \node[b=plain] (q1) at (3.0,-8.6) {$C_1(\mathbf{x})>\tau_1$?};
