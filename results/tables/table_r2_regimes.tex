@@ -2,14 +2,13 @@
 \centering
 \caption{Test $R^2$ per output and evaluation regime (seed 0); the lowest value in each regime is in bold.}
 \label{tab:r2regime}
-\footnotesize
-\setlength{\tabcolsep}{5pt}
-\begin{adjustbox}{max width=\textwidth}
+\tablebodyfont
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{lccccccc}
 \toprule
  & & \multicolumn{3}{c}{Unseen environmental levels} & \multicolumn{3}{c}{Unseen loading and joint regions} \\
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}
-Output & Random split & $H_s$ & $\chi$ & $V_{\mathrm{wind}}$ & Draft level & Block & Corner \\
+Output & \makecell{Random\\split} & $H_s$ & $\chi$ & $V_{\mathrm{wind}}$ & Draft level & Block & Corner \\
 \midrule
 \multicolumn{8}{l}{\textit{Propulsion}} \\
 \quad Ship speed & 0.9999 & 0.9999 & 0.9999 & 0.9998 & 0.9970 & 0.9994 & 0.9983 \\
@@ -18,15 +17,14 @@ Output & Random split & $H_s$ & $\chi$ & $V_{\mathrm{wind}}$ & Draft level & Blo
 \quad Fuel consumption & \textbf{0.9994} & \textbf{0.9985} & \textbf{0.9993} & \textbf{0.9990} & 0.9889 & 0.9950 & \textbf{0.9804} \\
 \addlinespace
 \multicolumn{8}{l}{\textit{Motions}} \\
-\quad Lateral acceleration RMS & 0.9998 & 0.9998 & 0.9997 & 0.9998 & 0.9916 & 0.9976 & 0.9970 \\
-\quad Motion sickness incidence & 0.9999 & 0.9998 & 0.9997 & 0.9998 & 0.9900 & 0.9988 & 0.9975 \\
+\quad Lateral acc.\ RMS & 0.9998 & 0.9998 & 0.9997 & 0.9998 & 0.9916 & 0.9976 & 0.9970 \\
+\quad MSI & 0.9999 & 0.9998 & 0.9997 & 0.9998 & 0.9900 & 0.9988 & 0.9975 \\
 \quad Roll RMS & 0.9997 & 0.9997 & 0.9994 & 0.9997 & 0.9599 & \textbf{0.9924} & 0.9975 \\
 \addlinespace
 \multicolumn{8}{l}{\textit{Event probabilities}} \\
-\quad Slamming probability & 0.9998 & 0.9998 & 0.9997 & 0.9998 & \textbf{0.9212} & 0.9949 & 0.9878 \\
-\quad Green water probability & 0.9999 & 0.9999 & 0.9999 & 0.9998 & 0.9714 & 0.9979 & 0.9979 \\
-\quad Propeller emergence probability & 0.9999 & 0.9999 & 0.9998 & 0.9998 & 0.9857 & 0.9985 & 0.9990 \\
+\quad Slamming prob. & 0.9998 & 0.9998 & 0.9997 & 0.9998 & \textbf{0.9212} & 0.9949 & 0.9878 \\
+\quad Green water prob. & 0.9999 & 0.9999 & 0.9999 & 0.9998 & 0.9714 & 0.9979 & 0.9979 \\
+\quad Prop.\ emergence prob. & 0.9999 & 0.9999 & 0.9998 & 0.9998 & 0.9857 & 0.9985 & 0.9990 \\
 \bottomrule
 \end{tabular}
-\end{adjustbox}
 \end{table*}
