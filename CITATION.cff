@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or the trained surrogate models, please cite the accompanying paper (in preparation)."
+title: "Data-driven surrogate modelling of S175 ship performance through feasibility classification and masked multi-output regression"
+type: software
+repository-code: "https://github.com/MOHAMMED-ABDALSALAM-PG/S175-ML-surrogate"
+authors:
+  - family-names: Abdalsalam
+    given-names: Mohammed
+    affiliation: "Gdansk University of Technology, Faculty of Electronics, Telecommunications and Informatics"
+  - family-names: Kniat
+    given-names: Aleksander
+    affiliation: "Gdansk University of Technology, Faculty of Mechanical Engineering and Ship Technology"
+  - family-names: Krata
+    given-names: Przemyslaw
+    affiliation: "Gdansk University of Technology, Faculty of Mechanical Engineering and Ship Technology"
+  - family-names: Szlapczynska
+    given-names: Joanna
+    affiliation: "Gdansk University of Technology, Faculty of Electronics, Telecommunications and Informatics"
+keywords:
+  - surrogate modelling
+  - artificial intelligence
+  - ship performance prediction
+  - weather routing
+  - feasibility classification
+  - asymmetric loss
